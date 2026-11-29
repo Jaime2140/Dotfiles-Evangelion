@@ -82,22 +82,19 @@ tooltip {
 }
 
 #battery.warning {
-    color: @bg-dark;
-    background-color: @warning-orange;
-    border: 2px solid @warning-orange;
+    color: @warning-orange;
+    animation: blink 1s steps(2, start) infinite;
 }
 
 #battery.critical {
-    color: @bg-dark;
-    background-color: @critical-red;
-    border: 2px solid @critical-red;
-    animation: blink 1s steps(2, start) infinite;
+    color: @critical-red;
+    animation: blink 1s steps(4, start) infinite;
 }
 
 @keyframes blink {
     to {
         background-color: transparent;
-        color: @critical-red;
+        color: transparent;
     }
 }
 

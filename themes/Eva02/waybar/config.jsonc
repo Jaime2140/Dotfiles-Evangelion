@@ -1,6 +1,7 @@
 {
     "layer": "top",
     "position": "top",
+    "output": ["eDP-1", "HDMI-A-1"],
     "height": 35,
     "spacing": 5,
     "margin-top": 5,

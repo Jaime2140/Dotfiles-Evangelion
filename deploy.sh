@@ -3,7 +3,7 @@
 echo "Iniciando despliegue táctico: Automatizando entorno MAGI..."
 echo "---------------------------------------------------"
 
-sudo pacman -S --noconfirm base-devel git ttf-jetbrains-mono-nerd papirus-icon-theme qt5ct qt6ct hyprpaper swaync waybar rofi-wayland kitty fastfetch rsync
+sudo pacman -S --noconfirm base-devel git ttf-jetbrains-mono-nerd papirus-icon-theme qt5ct qt6ct hyprpaper swaync waybar rofi-wayland kitty fastfetch rsync python-gobject python-pillow gtk4-layer-shell grim python-cairo
 
 if ! command -v yay &> /dev/null; then
     echo "[ OK ] Instalando YAY..."

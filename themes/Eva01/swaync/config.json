@@ -23,7 +23,7 @@
   "text-empty": "󰍹  // SYSTEM CLEAR // NO NEW ALERTS",
   "scripts": {
     "sound-script": {
-      "exec": "paplay ~/.config/swaync/notification.ogg",
+      "exec": "sh -c 'paplay ~/.config/swaync/notification.ogg &'",
       "app-name": ".*"
     }
   },
