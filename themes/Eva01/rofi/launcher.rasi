@@ -1,0 +1,10 @@
+@import "../../rofi-launcher.rasi"
+
+* {
+    panel: #20113d;
+    surface: #3e2473;
+    tile: #2d2345;
+    frame: #8a5ef0;
+    foreground: #e0e0e0;
+    accent: #76ff03;
+}

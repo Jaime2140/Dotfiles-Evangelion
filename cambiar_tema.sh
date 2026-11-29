@@ -2,6 +2,7 @@
 
 THEMES_DIR="$HOME/.config/themes"
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ESPERAR_SELECTOR=false
 
 if [ "${1:-}" = "--aplicar" ]; then
     TEMA="${2:-}"
@@ -11,6 +12,7 @@ elif [ -z "${1:-}" ]; then
         /usr/bin/python "$REPO_DIR/selector-temas.py" "$THEMES_DIR")" || exit "$?"
     [ -n "$TEMA" ] || exit 0
     ANIMAR=true
+    ESPERAR_SELECTOR=true
 else
     TEMA="$1"
     ANIMAR=true
@@ -22,6 +24,10 @@ if [[ -z "$TEMA" || "$TEMA" = .* || "$TEMA" = */* || ! -f "$THEMES_DIR/$TEMA/col
 fi
 
 if "$ANIMAR" && [ "$(readlink -f "$HOME/.config/hypr/colors.conf")" != "$THEMES_DIR/$TEMA/colors.conf" ]; then
+    if "$ESPERAR_SELECTOR"; then
+        # Hyprland conserva el cuadro durante los 350 ms de layersOut/fadeLayers.
+        sleep 0.45
+    fi
     exec env EVA_THEME_ORIGINAL_PRELOAD="${LD_PRELOAD-}" \
         LD_PRELOAD="libgtk4-layer-shell.so.0${LD_PRELOAD:+:$LD_PRELOAD}" \
         /usr/bin/python "$REPO_DIR/transicion-tema.py" "$REPO_DIR/cambiar_tema.sh" "$TEMA"
@@ -36,12 +42,22 @@ TEMA_ICONOS="$(/usr/bin/python "$REPO_DIR/iconos-tema.py" "$COLOR_ICONOS")" || T
 
 apps_espejo=("fastfetch" "kitty" "qt5ct" "qt6ct" "rofi" "swaync" "waybar" "wlogout")
 for app in "${apps_espejo[@]}"; do
+    destino_tema="$THEMES_DIR/$TEMA/$app"
+    case "$app" in
+        fastfetch|kitty)
+            # Los cambios de paleta y logo del repositorio se usan al instante.
+            if [ -d "$REPO_DIR/themes/$TEMA/$app" ]; then
+                destino_tema="$REPO_DIR/themes/$TEMA/$app"
+            fi
+            ;;
+    esac
     rm -rf "$HOME/.config/$app"
-    [ -d "$THEMES_DIR/$TEMA/$app" ] && ln -s "$THEMES_DIR/$TEMA/$app" "$HOME/.config/$app"
+    [ -d "$destino_tema" ] && ln -s "$destino_tema" "$HOME/.config/$app"
 done
 
 ln -sf "$THEMES_DIR/$TEMA/colors.conf" "$HOME/.config/hypr/colors.conf"
 ln -sf "$THEMES_DIR/$TEMA/hyprpaper.conf" "$HOME/.config/hypr/hyprpaper.conf"
+sh "$THEMES_DIR/btop-tema.sh" "$TEMA"
 
 rm -f "$HOME/.config/gtk-4.0/gtk.css"
 rm -rf "$HOME/.config/gtk-4.0/assets"
@@ -68,7 +84,8 @@ pkill -TERM -u "$UID" -x waybar || true
 WAYBAR_LOG=/dev/null
 [ -n "${XDG_RUNTIME_DIR:-}" ] && WAYBAR_LOG="$XDG_RUNTIME_DIR/waybar-temas.log"
 nohup waybar > "$WAYBAR_LOG" 2>&1 < /dev/null &
-swaync-client -rs
+swaync-client -R -sw
+swaync-client -rs -sw
 killall hyprpaper && nohup hyprpaper -c "$HOME/.config/hypr/hyprpaper.conf" > /dev/null 2>&1 &
 pkill -USR1 kitty
 nautilus -q

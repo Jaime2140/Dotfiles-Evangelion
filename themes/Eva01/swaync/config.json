@@ -3,61 +3,54 @@
   "ignore-gtk-theme": true,
   "positionX": "right",
   "positionY": "top",
-  "control-center-margin-top": 10,
-  "control-center-margin-bottom": 10,
-  "control-center-margin-right": 10,
+  "control-center-margin-top": 6,
+  "control-center-margin-bottom": 6,
+  "control-center-margin-right": 6,
   "notification-body-image-height": 100,
   "notification-body-image-width": 200,
   "timeout": 10,
   "timeout-low": 5,
   "timeout-critical": 0,
   "fit-to-screen": true,
-  "control-center-width": 500,
-  "notification-window-width": 500,
+  "control-center-width": 448,
+  "notification-window-width": 396,
   "keyboard-shortcuts": true,
   "image-visibility": "when-available",
   "transition-time": 200,
   "hide-on-clear": false,
   "hide-on-action": true,
   "script-fail-notify": true,
-  "text-empty": "󰍹  // SYSTEM CLEAR // NO NEW ALERTS",
+  "text-empty": "Sin alertas pendientes",
   "scripts": {
     "sound-script": {
-      "exec": "sh -c 'paplay ~/.config/swaync/notification.ogg &'",
+      "exec": "sh ~/.config/themes/swaync-sonido.sh",
       "app-name": ".*"
     }
   },
-  "widgets": ["title", "buttons-grid", "mpris"],
+  "widgets": [
+    "title",
+    "dnd",
+    "buttons-grid",
+    "mpris",
+    "notifications"
+  ],
   "widget-config": {
     "title": {
-      "text": "SYSTEM // NOTIFICATIONS",
+      "text": "Notificaciones",
       "clear-all-button": true,
-      "button-text": "[ PURGE ]"
+      "button-text": "Limpiar"
     },
     "mpris": {
-      "blacklist": ["playerctl"],
-      "autohide": false,
-      "show-album-art": "always",
+      "blacklist": [
+        "playerctl"
+      ],
+      "autohide": true,
+      "show-album-art": "when-available",
       "loop-carousel": false
     },
-    "volume": {
-      "label": "󰕾"
-    },
-    "backlight": {
-      "label": "󰃟"
-    },
     "buttons-grid": {
+      "buttons-per-row": 5,
       "actions": [
-        {
-          "label": "󰍃",
-          "command": "hyprctl dispatch exit"
-        },
-        {
-          "label": "󰍬",
-          "command": "pactl set-source-mute @DEFAULT_SOURCE@ toggle",
-          "type": "toggle",
-          "update-command": "bash -c 'LC_ALL=C pactl get-source-mute @DEFAULT_SOURCE@ | grep -q yes && echo false || echo true'"
-        },
         {
           "label": "󰖩",
           "command": "rfkill toggle wifi",
@@ -71,10 +64,24 @@
           "update-command": "bash -c 'LC_ALL=C rfkill list bluetooth | grep -q yes && echo false || echo true'"
         },
         {
+          "label": "󰍬",
+          "command": "pactl set-source-mute @DEFAULT_SOURCE@ toggle",
+          "type": "toggle",
+          "update-command": "bash -c 'LC_ALL=C pactl get-source-mute @DEFAULT_SOURCE@ | grep -q yes && echo false || echo true'"
+        },
+        {
           "label": "",
           "command": "kooha"
+        },
+        {
+          "label": "󰐥",
+          "command": "sh -c 'swaync-client -cp; exec /usr/bin/python \"$HOME/.config/themes/wlogout-responsivo.py\"'"
         }
       ]
+    },
+    "dnd": {
+      "text": "No molestar"
     }
-  }
+  },
+  "control-center-height": -1
 }

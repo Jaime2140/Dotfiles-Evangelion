@@ -14,6 +14,8 @@ local menu = "~/.config/rofi/launcher.sh"
 
 hl.bind(mainMod .. " + " .. "Q", hl.dsp.exec_cmd(terminal))
 
+hl.bind(mainMod .. " + " .. "B", hl.dsp.exec_cmd(terminal .. " btop"))
+
 hl.bind(mainMod .. " + " .. "C", hl.dsp.window.close())
 
 hl.bind(mainMod .. " + " .. "M", hl.dsp.exit())
@@ -64,7 +66,7 @@ hl.bind(mainMod .. " + ALT + down", hl.dsp.window.resize({ x = 0, y = 40, relati
 
 hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "V", hl.dsp.exec_cmd("~/.config/rofi/clipboard.sh"))
 
-hl.bind("XF86PowerOff", hl.dsp.exec_cmd("wlogout -l ~/.config/wlogout/layout -C ~/.config/wlogout/style.css -b 5"))
+hl.bind("XF86PowerOff", hl.dsp.exec_cmd("/usr/bin/python ~/.config/themes/wlogout-responsivo.py"))
 
 hl.bind(mainMod .. " + " .. 1, hl.dsp.focus({ workspace = 1 }))
 

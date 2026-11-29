@@ -1,0 +1,86 @@
+configuration {
+    show-icons: true;
+    display-drun: "";
+    drun-display-format: "{name}";
+}
+
+* {
+    font: "JetBrainsMono Nerd Font Propo 13";
+    background-color: transparent;
+    text-color: @foreground;
+}
+
+window {
+    location: center;
+    anchor: center;
+    fullscreen: false;
+    width: 680px;
+    border: 3px;
+    border-color: @frame;
+    border-radius: 0px;
+    background-color: @panel;
+}
+
+mainbox {
+    padding: 16px;
+    spacing: 14px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    padding: 10px 13px;
+    spacing: 11px;
+    border: 0px 0px 1px;
+    border-color: @accent;
+    background-color: @surface;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: @accent;
+}
+
+entry {
+    placeholder: "Buscar aplicaciones…";
+    placeholder-color: @foreground;
+    cursor: text;
+}
+
+listview {
+    columns: 4;
+    lines: 3;
+    flow: horizontal;
+    fixed-columns: true;
+    fixed-height: true;
+    dynamic: false;
+    scrollbar: false;
+    spacing: 10px;
+}
+
+element {
+    orientation: vertical;
+    children: [ element-icon, element-text ];
+    padding: 12px 8px 9px;
+    spacing: 8px;
+    border: 1px 1px 3px;
+    border-color: @tile;
+    background-color: @tile;
+    cursor: pointer;
+}
+
+element selected.normal, element selected.active, element selected.urgent {
+    border-color: @accent;
+    background-color: @surface;
+}
+
+element-icon {
+    size: 60px;
+    horizontal-align: 0.5;
+}
+
+element-text {
+    font: "JetBrainsMono Nerd Font Propo 11";
+    text-color: inherit;
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
+}

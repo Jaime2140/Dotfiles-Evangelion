@@ -37,6 +37,44 @@ def capture(connector):
         return None
 
 
+def set_cursor_invisible(invisible):
+    value = "true" if invisible else "false"
+    try:
+        result = subprocess.check_output(
+            ["hyprctl", "eval", f"hl.config({{ cursor = {{ invisible = {value} }} }})"],
+            stderr=subprocess.DEVNULL, timeout=0.5,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return result.strip() == b"ok"
+
+
+def capture_desktop(connectors):
+    try:
+        result = subprocess.check_output(
+            ["hyprctl", "-j", "getoption", "cursor.invisible"],
+            stderr=subprocess.DEVNULL, timeout=0.5,
+        )
+        invisible = json.loads(result)["bool"]
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
+        return None
+    if type(invisible) is not bool:
+        return None
+
+    try:
+        if not invisible:
+            if not set_cursor_invisible(True):
+                return None
+            # Deja que Hyprland renderice sin cursor antes de pedir las capturas.
+            time.sleep(0.05)
+        with ThreadPoolExecutor(max_workers=len(connectors)) as pool:
+            screenshots = list(pool.map(capture, connectors))
+        return None if any(image is None for image in screenshots) else screenshots
+    finally:
+        if not invisible and not set_cursor_invisible(False) and not set_cursor_invisible(False):
+            print("No se pudo restaurar la visibilidad del cursor.", file=sys.stderr)
+
+
 @lru_cache(maxsize=8)
 def honeycomb(width, height):
     radius = max(24, min(43, height / 21))
@@ -156,9 +194,8 @@ def animate(command, theme):
     if previous is None:
         return None
 
-    with ThreadPoolExecutor(max_workers=len(monitors)) as pool:
-        screenshots = list(pool.map(capture, connectors))
-    if any(image is None for image in screenshots):
+    screenshots = capture_desktop(connectors)
+    if screenshots is None:
         return None
 
     style = Gtk.CssProvider()

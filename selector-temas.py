@@ -50,7 +50,7 @@ def install_style(display, active):
     window.theme-selector {{
         background: {panel};
         color: {text};
-        border: 1px solid {accent};
+        border: 3px solid {accent};
         border-radius: 0;
         font-family: "JetBrainsMono Nerd Font", monospace;
     }}
@@ -118,17 +118,12 @@ def main(themes_dir):
     columns = min(2, len(themes))
     buttons = []
 
+    selected = ""
+
     def choose(_button, name):
-        # Deja que el compositor reciba un fotograma transparente antes de capturar.
-        window.set_sensitive(False)
-        window.set_opacity(0)
-
-        def finish():
-            print(name)
-            window.close()
-            return GLib.SOURCE_REMOVE
-
-        GLib.timeout_add(75, finish)
+        nonlocal selected
+        selected = name
+        window.close()
 
     for index, theme in enumerate(themes):
         card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
@@ -188,6 +183,9 @@ def main(themes_dir):
     window.present()
     buttons[active_index if active_index is not None else 0].grab_focus()
     loop.run()
+    display.flush()
+    if selected:
+        print(selected)
 
 
 if __name__ == "__main__":

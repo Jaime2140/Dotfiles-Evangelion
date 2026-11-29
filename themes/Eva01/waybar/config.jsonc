@@ -1,65 +1,85 @@
 {
     "layer": "top",
     "position": "top",
-    "output": ["eDP-1", "HDMI-A-1"],
+    "output": [
+        "eDP-1",
+        "HDMI-A-1"
+    ],
     "height": 35,
-    "spacing": 5,
+    "spacing": 0,
     "margin-top": 5,
     "margin-left": 5,
     "margin-right": 5,
-    "modules-left": ["custom/wlogout", "clock", "hyprland/workspaces", "hyprland/window"],
-    "modules-right": ["pulseaudio", "pulseaudio/slider", "battery", "bluetooth", "tray", "custom/notification"],
-
+    "modules-left": [
+        "custom/wlogout",
+        "clock",
+        "hyprland/workspaces",
+        "hyprland/window"
+    ],
+    "modules-right": [
+        "pulseaudio",
+        "pulseaudio/slider",
+        "battery",
+        "bluetooth",
+        "tray",
+        "custom/notification"
+    ],
     "custom/wlogout": {
         "format": "",
-        "on-click": "wlogout -l ~/.config/wlogout/layout -C ~/.config/wlogout/style.css -b 5",
-    "   tooltip": false
+        "on-click": "/usr/bin/python ~/.config/themes/wlogout-responsivo.py",
+        "tooltip": false
     },
     "clock": {
-        "format": "{:%H:%M}  ",
-        "format-alt": "{:%A, %B %d, %Y (%R)}  ",
+        "format": "{:%H:%M}",
+        "format-alt": "{:%a %d %b · %H:%M}",
         "tooltip-format": "<tt><small>{calendar}</small></tt>",
         "calendar": {
-            "mode"          : "year",
-            "mode-mon-col"  : 3,
-            "weeks-pos"     : "right",
-            "on-scroll"     : 1,
+            "mode": "year",
+            "mode-mon-col": 3,
+            "weeks-pos": "right",
+            "on-scroll": 1,
             "format": {
-                "months":     "<span color='#76ff03'><b>{}</b></span>",
-                "days":       "<span color='#e0e0e0'><b>{}</b></span>",
-                "weeks":      "<span color='#8a5ef0'><b>W{}</b></span>",
-                "weekdays":   "<span color='#8a5ef0'><b>{}</b></span>",
-                "today":      "<span color='#76ff03'><b><u>{}</u></b></span>"
+                "months": "<span color='#76ff03'><b>{}</b></span>",
+                "days": "<span color='#e0e0e0'><b>{}</b></span>",
+                "weeks": "<span color='#8a5ef0'><b>W{}</b></span>",
+                "weekdays": "<span color='#8a5ef0'><b>{}</b></span>",
+                "today": "<span color='#76ff03'><b><u>{}</u></b></span>"
             }
         },
-        "actions":  {
+        "actions": {
             "on-click-right": "mode",
-            "on-scroll-up": "tz_up",
-            "on-scroll-down": "tz_down",
             "on-scroll-up": "shift_up",
             "on-scroll-down": "shift_down"
         }
     },
     "hyprland/workspaces": {
-        "format": "{icon}",
+        "format": "{icon} {id}",
         "format-icons": {
             "active": "⬢",
             "default": "⬡"
         },
+        "all-outputs": true,
         "persistent-workspaces": {
-            "*": 5
-        }
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": []
+        },
+        "ignore-workspaces": ["^(?![1-5]$).*$"],
+        "sort-by": "number"
     },
     "hyprland/window": {
         "format": "TARGET // {class}",
-        "max-length": 40,
+        "max-length": 34,
+        "fallback": "SYSTEM // STANDBY",
         "rewrite": {
-            "TARGET // ": "SYSTEM // STANDBY"
+            "^TARGET // $": "SYSTEM // STANDBY"
         }
     },
     "pulseaudio": {
-        "format": "{volume}% {icon}",
-        "format-bluetooth": "{volume}% {icon}",
+        "format": "{icon} {volume}%",
+        "format-bluetooth": "{icon} {volume}%",
         "format-muted": "",
         "format-icons": {
             "alsa_output.pci-0000_00_1f.3.analog-stereo": "",
@@ -71,11 +91,16 @@
             "phone-muted": "",
             "portable": "",
             "car": "",
-            "default": ["", ""]
+            "default": [
+                "",
+                ""
+            ]
         },
         "scroll-step": 1,
         "on-click": "flatpak run com.saivert.pwvucontrol",
-        "ignored-sinks": ["Easy Effects Sink"]
+        "ignored-sinks": [
+            "Easy Effects Sink"
+        ]
     },
     "pulseaudio/slider": {
         "min": 0,
@@ -88,23 +113,32 @@
             "warning": 30,
             "critical": 15
         },
-        "format": "{capacity}% {icon}",
-        "format-icons": ["", "", "", "", ""],
+        "format": "{icon} {capacity}%",
+        "format-icons": [
+            "",
+            "",
+            "",
+            "",
+            ""
+        ],
         "max-length": 25
     },
     "bluetooth": {
-        "format": " {status}",
-        "format-connected": " {device_alias}",
-        "format-connected-battery": " {device_alias} {device_battery_percentage}%",
+        "format": "",
+        "format-connected": "  {device_alias}",
+        "format-connected-battery": "  {device_alias} {device_battery_percentage}%",
         "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
         "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
         "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
         "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%",
-        "on-click": "blueman-manager"
+        "on-click": "blueman-manager",
+        "format-disabled": "",
+        "format-off": "",
+        "max-length": 22
     },
     "custom/notification": {
         "tooltip": true,
-        "format": "<span size='14pt'>{icon}</span>",
+        "format": "{icon}",
         "format-icons": {
             "notification": "󱅫",
             "none": "󰂜",
@@ -114,7 +148,7 @@
             "inhibited-none": "󰪑",
             "dnd-inhibited-notification": "󰂛",
             "dnd-inhibited-none": "󰪑"
-            },
+        },
         "return-type": "json",
         "exec-if": "which swaync-client",
         "exec": "swaync-client -swb",
@@ -123,6 +157,7 @@
         "escape": true
     },
     "tray": {
-        "spacing": 10
+        "spacing": 7,
+        "ignore-list": ["discord", "Discord"]
     }
 }
