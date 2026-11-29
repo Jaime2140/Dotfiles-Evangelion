@@ -1,0 +1,24 @@
+pkgname=taller-temas-eva
+pkgver=2.2.0
+pkgrel=1
+pkgdesc='Editor nativo de temas EVA para Hyprland'
+arch=('x86_64')
+url='https://github.com/Jaime2140/Dotfiles-Evangelion'
+license=('MIT')
+depends=('gtk4>=4.16' 'libadwaita>=1.5' 'python-pillow')
+makedepends=('gcc' 'pkgconf')
+source=('taller.c' 'theme_backend.py' 'neutral.py' 'taller-temas.desktop' 'LICENSE')
+sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
+
+build() {
+  cc $CPPFLAGS $CFLAGS -std=c17 "$srcdir/taller.c" $(pkg-config --cflags --libs gtk4 libadwaita-1) $LDFLAGS -o "$srcdir/taller-temas-eva"
+}
+
+package() {
+  install -Dm755 "$srcdir/taller-temas-eva" "$pkgdir/usr/bin/taller-temas-eva"
+  install -Dm644 "$srcdir/theme_backend.py" "$pkgdir/usr/share/taller-temas-eva/theme_backend.py"
+  install -Dm644 "$srcdir/neutral.py" "$pkgdir/usr/share/taller-temas-eva/neutral.py"
+  install -d "$pkgdir/usr/share/applications"
+  sed 's|@EXEC@|/usr/bin/taller-temas-eva|' "$srcdir/taller-temas.desktop" > "$pkgdir/usr/share/applications/taller-temas-eva.desktop"
+  install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

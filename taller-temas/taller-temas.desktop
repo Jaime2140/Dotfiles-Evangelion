@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Taller de temas EVA
+Comment=Configura visualmente las aplicaciones de tus temas Hyprland
+Exec=@EXEC@
+Icon=preferences-desktop-theme
+Terminal=false
+Categories=Settings;DesktopSettings;

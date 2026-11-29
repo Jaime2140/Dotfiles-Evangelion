@@ -2,7 +2,7 @@
 
 Configuración de **Arch Linux y Hyprland** inspirada en *Neon Genesis Evangelion*. **Eva01** usa violeta y verde neón. **Eva02** combina rojo oscuro con ámbar. Los dos temas comparten bordes rectos, controles hexagonales y una interfaz de texto inspirada en las terminales de la serie.
 
-[Escritorio](#escritorio) · [Menús](#menús) · [Apps](#apps) · [Inicio de sesión](#inicio-de-sesión) · [Cambio de tema](#cambio-de-tema) · [Atajos](#atajos) · [Archivos](#archivos) · [Instalación](#instalación)
+[Escritorio](#escritorio) · [Menús](#menús) · [Apps](#apps) · [Inicio de sesión](#inicio-de-sesión) · [Cambio de tema](#cambio-de-tema) · [Taller EVA](#taller-eva) · [Atajos](#atajos) · [Archivos](#archivos) · [Instalación](#instalación)
 
 ## Escritorio
 
@@ -38,7 +38,7 @@ Los temas **GTK 3 y GTK 4**, las paletas **Qt 5 y Qt 6** con Fusion, las variant
 
 ## Inicio de sesión
 
-El tema `eva` de **SDDM** usa una ilustración y una paleta derivada del fondo. El selector de temas actualiza esa ilustración al cambiar de unidad.
+El tema `eva` de **SDDM** usa una ilustración y una paleta derivada del fondo. El selector rápido actualiza la ilustración al cambiar de unidad. En [Taller EVA](#taller-eva) puedes elegir también la foto de perfil que aparece en el formulario de contraseña.
 
 | SDDM · Eva01 | SDDM · Eva02 |
 | :---: | :---: |
@@ -64,6 +64,29 @@ También puedes cambiar de tema desde una terminal dentro de Hyprland.
 ~/dotfiles/cambiar_tema.sh Eva01
 ~/dotfiles/cambiar_tema.sh Eva02
 ```
+
+## Taller EVA
+
+**Taller EVA** es la app de escritorio para configurar los temas de Hyprland. La galería muestra los fondos de los temas instalados y señala cuál está en uso. Abre **Eva01** o **Eva02** para editarlos directamente, o pulsa **Nuevo tema** para empezar desde una base neutra o copiar uno de los dos.
+
+- **Escritorio** permite elegir el fondo de Hyprpaper y ajustar la paleta.
+- **Ajustes por aplicación** incluye Waybar, Kitty, Qt 5, Qt 6, GTK, Rofi, SwayNC, Wlogout, btop y Fastfetch. Puedes recorrerlos con **Guardar y continuar** o abrir el archivo de configuración de una sección para ajustes más detallados.
+- **Inicio de sesión** permite seleccionar por separado el fondo de SDDM y la foto de perfil del formulario de contraseña. La miniatura muestra la foto guardada para el tema. **Usar original** recupera la imagen de EVA al aplicar.
+- **Aplicar tema** guarda los cambios pendientes de la sección y ejecuta el cambio en segundo plano. Usa este botón para aplicar también la foto de perfil personalizada de SDDM.
+
+La interfaz usa GTK4 y libadwaita. El instalador crea la entrada **Taller de temas EVA** en el menú de aplicaciones.
+
+### Instalar Taller EVA
+
+Después de desplegar los dotfiles, instala las dependencias y ejecuta el instalador de la app:
+
+```bash
+sudo pacman -S --needed gcc pkgconf gtk4 libadwaita python-pillow
+cd ~/dotfiles/taller-temas
+./install.sh
+```
+
+También puedes instalarla como paquete de Arch con `makepkg -si` desde esa misma carpeta. Consulta la [guía de Taller EVA](taller-temas/README.md) para más detalles.
 
 ## Atajos
 
@@ -99,6 +122,7 @@ En Waybar, un clic en la campana abre SwayNC y el clic derecho alterna **No mole
 | [`themes/Eva01/`](themes/Eva01/) · [`themes/Eva02/`](themes/Eva02/) | Fondos, bordes, Waybar, Rofi, Wlogout, SwayNC, Kitty, Fastfetch, btop y Qt |
 | [`gtk-theme/`](gtk-theme/) | Temas GTK 3 y GTK 4 con recursos por paleta |
 | [`sddm-theme/eva/`](sddm-theme/eva/) | Pantalla de inicio de sesión de SDDM |
+| [`taller-temas/`](taller-temas/) | Código, instalador y paquete de Arch para Taller EVA |
 | [`cambiar_tema.sh`](cambiar_tema.sh) · [`selector-temas.py`](selector-temas.py) · [`transicion-tema.py`](transicion-tema.py) | Aplicación de paleta, selector gráfico y transición |
 | [`iconos-tema.py`](iconos-tema.py) | Variantes violetas y rojas de las carpetas Papirus |
 | [`themes/rofi-launcher.py`](themes/rofi-launcher.py) · [`themes/wlogout-responsivo.py`](themes/wlogout-responsivo.py) | Tamaño del lanzador y del panal de apagado según el monitor |
@@ -118,6 +142,8 @@ Ejecuta [`deploy.sh`](deploy.sh) con tu usuario normal. El script usa `sudo` par
 ```bash
 bash deploy.sh
 ```
+
+Puedes instalar el editor de temas por separado en [Instalar Taller EVA](#instalar-taller-eva).
 
 Antes de iniciar Hyprland en otro equipo, revisa las salidas y los ajustes de GPU en `~/.config/hypr/hyprland.lua`. La configuración incluye los tres monitores y las rutas DRM del equipo original. Ajusta también las salidas de `hyprpaper.conf` y de `waybar/config.jsonc` en los temas instalados.
 

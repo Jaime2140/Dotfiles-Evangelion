@@ -1,0 +1,3 @@
+#!/bin/sh
+export TALLER_EVA_DATA="$HOME/.local/share/taller-temas"
+exec "$TALLER_EVA_DATA/taller-eva" "$@"

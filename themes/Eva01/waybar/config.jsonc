@@ -1,4 +1,5 @@
 {
+    "modules-center": [],
     "layer": "top",
     "position": "top",
     "output": [
@@ -10,20 +11,8 @@
     "margin-top": 5,
     "margin-left": 5,
     "margin-right": 5,
-    "modules-left": [
-        "custom/wlogout",
-        "clock",
-        "hyprland/workspaces",
-        "hyprland/window"
-    ],
-    "modules-right": [
-        "pulseaudio",
-        "pulseaudio/slider",
-        "battery",
-        "bluetooth",
-        "tray",
-        "custom/notification"
-    ],
+    "modules-left": ["custom/wlogout", "clock", "hyprland/workspaces", "hyprland/window"],
+    "modules-right": ["pulseaudio", "pulseaudio/slider", "battery", "bluetooth", "tray", "custom/notification"],
     "custom/wlogout": {
         "format": "",
         "on-click": "/usr/bin/python ~/.config/themes/wlogout-responsivo.py",
